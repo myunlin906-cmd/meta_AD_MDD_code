@@ -83,7 +83,6 @@ Python 3.12 or 3.14 is used for the gene-analysis scripts; package versions are 
 | NeMo | Normative structural disconnection | [kjamison/nemo](https://github.com/kjamison/nemo) |
 | JuSpace | Neurotransmitter receptor and transporter spatial associations | [juryxy/JuSpace](https://github.com/juryxy/JuSpace) |
 | Neurosynth | Functional decoding | [neurosynth.org](https://neurosynth.org/) |
-| BrainSMASH | Spatially autocorrelated surrogate maps | [murraylab/brainsmash](https://github.com/murraylab/brainsmash) |
 | GOrilla | Gene Ontology enrichment | [cbl-gorilla.cs.technion.ac.il](http://cbl-gorilla.cs.technion.ac.il/) |
 
 ## Data availability
