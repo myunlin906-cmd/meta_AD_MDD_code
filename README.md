@@ -1,39 +1,83 @@
 # AD and MDD resting-state imaging meta-analysis
 
-Pre-publication code and format preview for a resting-state imaging meta-analysis project. This directory contains generic analysis code, blank extraction templates and an entirely synthetic demonstration dataset. Study-specific inputs, participant summaries, maps, gene weights and enrichment results are not part of this preview.
+Code and data formats for coordinate-based meta-analyses of resting-state functional imaging in Alzheimer's disease (AD) and major depressive disorder (MDD). The workflow covers study data extraction, SDM-PSI meta-analysis and associations between regional imaging maps and cortical gene expression.
 
-## Contents
+[Repository](#repository-organisation) · [Data extraction](#01-study-data-extraction) · [SDM](#02-coordinate-based-meta-analysis) · [Gene analysis](#03-imaging-transcriptomics) · [Requirements](#software-requirements) · [Availability](#data-availability)
 
-| Module | Public contents |
+## Repository organisation
+
+| Module | Directory | Contents |
+|---|---|---|
+| 01 | [Data extraction](01_Data_Extraction/) | Standardised extraction form and field definitions |
+| 02 | [SDM inputs](02_SDM/) | Study-table input specification |
+| 03 | [Imaging transcriptomics](03_Imaging_Transcriptomics/) | PLS regression, permutation tests and gene-weight bootstrap analysis |
+
+```text
+meta_AD_MDD_code/
+├── 01_Data_Extraction/
+│   ├── extraction_template.tsv
+│   └── data_dictionary.tsv
+├── 02_SDM/
+│   └── input_schema.tsv
+├── 03_Imaging_Transcriptomics/
+│   ├── 01_run_mirrored_pls.py
+│   ├── 02_run_gene_weight_bsr.py
+│   └── requirements.txt
+└── README.md
+```
+
+## 01 Study data extraction
+
+The extraction form records demographic, clinical, imaging and statistical information from each eligible report. Its three columns contain the extraction item, the extracted information and the supporting source location. The accompanying dictionary defines the fields and units.
+
+Completed extraction records should retain the source citation, selected comparison, reporting threshold and any conversion used to prepare the SDM input.
+
+## 02 Coordinate-based meta-analysis
+
+The primary analyses use [SDM-PSI 6.23](https://www.sdmproject.com/manual/). AD and MDD are analysed in separate META working directories, each containing its own `sdm_table.txt` and matching study input files.
+
+`input_schema.tsv` describes the basic study-table fields. Study identifiers must match the corresponding input filenames. Preprocessing, model estimation and permutation correction are performed in SDM-PSI; source-study thresholds and analysis settings must be configured for the selected dataset.
+
+## 03 Imaging transcriptomics
+
+The two Python scripts relate regional imaging values to a processed parcel-by-gene expression matrix. AD and MDD are fitted separately. Parcel labels identify left–right homologous pairs for cluster bootstrap resampling.
+
+### Required inputs
+
+Place the following files in the input directory supplied through `--data-dir`:
+
+| File | Format |
 |---|---|
-| [01 Data extraction](01_Data_Extraction/README.md) | Blank template and generic field dictionary |
-| [02 SDM](02_SDM/README.md) | Input schema and software workflow overview |
-| [03 Imaging transcriptomics](03_Imaging_Transcriptomics/README.md) | PLS/permutation and paired-parcel bootstrap code, pinned dependencies and synthetic examples |
-| [Release scope](docs/release_scope.md) | Materials included in this preview and the staged release plan |
+| `expression.csv` | First column: parcel identifier. Remaining columns: numeric gene-expression values |
+| `regional_maps.csv` | First column: matching parcel identifier. Response columns: `AD` and `MDD` |
+| `parcel_labels.csv` | Columns: `id`, `label`, `hemisphere`, `structure`. Homologous labels share a suffix after `L_` and `R_` |
 
-## Run the synthetic demonstration
+Expression and imaging tables must have the same parcel order. The first script fits ten PLS components and performs 10,000 response-label permutations. The second reads the PLS1 weights and estimates bootstrap ratios from 5,000 resamples of homologous parcel clusters. Singleton parcels are supported.
 
-Tested with Python 3.12 and 3.14 using the supplied pinned dependencies. From this directory:
+### Run the analyses
 
-```bash
-python -m pip install -r 03_Imaging_Transcriptomics/01_code/requirements.txt
-python scripts/run_demo.py
-```
-
-The demonstration runs two simulated response groups, three PLS components, 50 response-label permutations and 100 paired-cluster bootstrap resamples. Outputs go to `03_Imaging_Transcriptomics/demo_outputs/` and are excluded from publication exports. These small iteration counts check the example workflow; they do not support scientific inference.
-
-Every bundled gene name and parcel label is fictional. No values were sampled, transformed or fitted from study data. The generator and provenance file are supplied under [synthetic example data](03_Imaging_Transcriptomics/example_data/README_SYNTHETIC.md).
-
-## Check the publication payload
+Run from the repository root after preparing the input files:
 
 ```bash
-python scripts/validate_public_preview.py
+python -m pip install -r 03_Imaging_Transcriptomics/requirements.txt
 ```
 
-The validator checks the explicit file allowlist, hashes, blank template, synthetic identifiers and example dimensions. The publisher exports only allowlisted files into new Git history. [Windows upload instructions](docs/UPLOAD_CN.md).
+```bash
+python 03_Imaging_Transcriptomics/01_run_mirrored_pls.py --data-dir /path/to/inputs --output-dir /path/to/results/pls
+```
 
-## Availability, citation and rights
+```bash
+python 03_Imaging_Transcriptomics/02_run_gene_weight_bsr.py --data-dir /path/to/inputs --weights-dir /path/to/results/pls --output-dir /path/to/results/bsr
+```
 
-The full study reproduction materials remain in a separate private workspace/repository during manuscript preparation. Their access and public-release timing will be documented in the associated manuscript under the relevant journal and source-data requirements. This preview is not an end-to-end reproduction of the unpublished study.
+PLS outputs include component statistics, regional scores, gene weights and permutation distributions. Bootstrap outputs include gene-level ratios, adjusted P values, diagnostics and cluster membership. The default gene-level threshold is BH-adjusted q < 0.005. Response-label permutations do not preserve cortical spatial autocorrelation; transcriptomic associations are interpreted as exploratory.
 
-Author attribution and a final reuse licence are not yet specified in this local preview. Complete [release metadata](release_metadata.json) and the [citation template](CITATION.cff.template) before assigning the final release. No DOI or publication claim has been invented. See [rights status](RIGHTS.md).
+## Software requirements
+
+- Python 3.12 or 3.14 for the gene-analysis scripts; package versions are specified in `requirements.txt`.
+- SDM-PSI 6.23 for coordinate-based meta-analysis.
+- Additional analyses use ANM, NeMo, JuSpace, Neurosynth/BrainSMASH and GOrilla, as described in the study methods.
+
+## Data availability
+
+Study-specific extraction records, SDM inputs, processed expression matrices and analysis results are retained separately during manuscript preparation. These materials will be released with the associated publication according to journal and source-data requirements.

@@ -11,7 +11,7 @@ import pandas as pd
 from scipy.stats import norm
 
 
-DEFAULT_GROUPS = ("SIM_A", "SIM_B")
+DEFAULT_GROUPS = ("AD", "MDD")
 EPS = np.finfo(float).eps
 
 
@@ -302,12 +302,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-dir", type=Path, required=True, help="Directory for the BSR tables"
     )
-    parser.add_argument("--n-bootstrap", type=int, default=1000)
+    parser.add_argument("--n-bootstrap", type=int, default=5000)
     parser.add_argument("--batch-size", type=int, default=100)
-    parser.add_argument("--seed", type=int, default=1730)
-    parser.add_argument("--q-threshold", type=float, default=0.05)
+    parser.add_argument("--seed", type=int, default=20260813)
+    parser.add_argument("--q-threshold", type=float, default=0.005)
     parser.add_argument("--groups", nargs="+", default=list(DEFAULT_GROUPS))
-    parser.add_argument("--n-components", type=int, default=3,
+    parser.add_argument("--n-components", type=int, default=10,
                         help="Component count in the preceding PLS output filenames")
     args = parser.parse_args()
     if args.n_components < 1:

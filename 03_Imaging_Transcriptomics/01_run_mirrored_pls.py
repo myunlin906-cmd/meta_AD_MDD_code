@@ -11,9 +11,9 @@ from scipy.stats import linregress, rankdata
 from sklearn.cross_decomposition import PLSRegression
 
 
-N_COMPONENTS = 3
-N_NULL = 1_000
-SEED = 1729
+N_COMPONENTS = 10
+N_NULL = 10_000
+SEED = 20260724
 EPS = np.finfo(float).eps
 
 
@@ -161,7 +161,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--n-components", type=int, default=N_COMPONENTS)
     parser.add_argument("--n-null", type=int, default=N_NULL)
     parser.add_argument("--seed", type=int, default=SEED)
-    parser.add_argument("--groups", nargs="+", default=["SIM_A", "SIM_B"])
+    parser.add_argument("--groups", nargs="+", default=["AD", "MDD"])
     args = parser.parse_args()
     if len(set(args.groups)) != len(args.groups) or any(
         not group.isidentifier() for group in args.groups
