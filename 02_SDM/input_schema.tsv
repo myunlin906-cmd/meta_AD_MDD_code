@@ -1,0 +1,5 @@
+column	description	unit
+study	Study identifier matching the study input basename.	text
+n1	Size of the first group.	participants
+n2	Size of the comparison group when relevant.	participants
+t_thr	Study reporting threshold in the form required by the chosen SDM version.	as required by SDM

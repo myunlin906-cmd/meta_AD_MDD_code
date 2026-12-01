@@ -1,0 +1,21 @@
+field	definition	unit
+Report ID	Local report identifier; supply only for an authorised dataset.	text
+Citation	Source publication citation.	text
+DOI or source URL	Stable identifier for the source publication.	text
+Diagnosis	Diagnostic group as reported.	text
+Diagnostic criteria	Criteria used to define the clinical sample.	text
+Retained time point	Time point selected for extraction.	text
+Patient sample size	Number of patients in the selected comparison.	participants
+Control sample size	Number of controls in the selected comparison.	participants
+Patient mean age	Mean patient age.	years
+Control mean age	Mean control age.	years
+Sex distribution	Reported counts or proportions; identify the denominator.	as reported
+Medication status	Medication exposure reported for the selected sample.	text
+Imaging metric	Resting-state imaging measure.	text
+Scanner field strength	Magnetic field strength.	tesla
+Smoothing FWHM	Source-study smoothing kernel.	mm
+Coordinate space	Reported stereotactic coordinate space.	text
+Group contrast	Selected comparison and its effect direction.	text
+Statistical threshold	Original reporting threshold and correction.	text
+Possible sample overlap	Evidence about overlap with other source reports.	text
+Conversion note	Any transformation made when preparing an analysis input.	text
