@@ -74,9 +74,17 @@ PLS outputs include component statistics, regional scores, gene weights and perm
 
 ## Software requirements
 
-- Python 3.12 or 3.14 for the gene-analysis scripts; package versions are specified in `requirements.txt`.
-- SDM-PSI 6.23 for coordinate-based meta-analysis.
-- Additional analyses use ANM, NeMo, JuSpace, Neurosynth/BrainSMASH and GOrilla, as described in the study methods.
+Python 3.12 or 3.14 is used for the gene-analysis scripts; package versions are specified in `requirements.txt`.
+
+| Software | Application | Website or source code |
+|---|---|---|
+| SDM-PSI 6.23 | Coordinate-based meta-analysis | [sdmproject.com](https://www.sdmproject.com/) |
+| ANM | Activation network mapping | [sailingpeng/2021_ActivationNetworkMapping](https://github.com/sailingpeng/2021_ActivationNetworkMapping) |
+| NeMo | Normative structural disconnection | [kjamison/nemo](https://github.com/kjamison/nemo) |
+| JuSpace | Neurotransmitter receptor and transporter spatial associations | [juryxy/JuSpace](https://github.com/juryxy/JuSpace) |
+| Neurosynth | Functional decoding | [neurosynth.org](https://neurosynth.org/) |
+| BrainSMASH | Spatially autocorrelated surrogate maps | [murraylab/brainsmash](https://github.com/murraylab/brainsmash) |
+| GOrilla | Gene Ontology enrichment | [cbl-gorilla.cs.technion.ac.il](http://cbl-gorilla.cs.technion.ac.il/) |
 
 ## Data availability
 
